@@ -305,7 +305,7 @@
 
     <!-- SCRIPT XỬ LÝ -->
     <script>
-        const GEMINI_API_KEY = "AQ.Ab8RN6IlvXty2YVLf91SsIwDZBVhjdDxb_VzInDrzcPcXEf1Bw";
+        const GEMINI_API_KEY = "AQ.Ab8RN6Ip30H7dlBuF5MevPLmMEiKTtMQ71KI85Ym_mfO7aW4Zw";
         let currentUser = { role: '', name: '' };
         let generatedQuestions = [], questionsData = [], currentIndex = 0, userAnswers = [], isSubmitted = false, timeLeft = 45 * 60, timerInterval = null, allHistory = [];
         let allowReviewSetting = true;
@@ -525,38 +525,43 @@
         }
 
         function loadExamData() {
-            const savedExamPackage = localStorage.getItem('currentExamPackage');
-            if (savedExamPackage) {
-                const pkg = JSON.parse(savedExamPackage);
-                questionsData = pkg.questions;
-                allowReviewSetting = pkg.allowReview;
-                examNoticeSetting = { message: pkg.noticeMessage, deadline: pkg.deadline };
-            } else {
-                questionsData = [{
-                    id: 1, topic: "Thông báo", 
-                    question: "Chưa có đề thi nào được giáo viên tạo.", 
-                    options: ["Chờ đợi", "Liên hệ giáo viên", "Báo cáo", "Không làm gì"], 
-                    answer: 0, explanation: "Hãy đợi giáo viên tạo đề."
-                }];
-                allowReviewSetting = true;
-                examNoticeSetting = { message: "Chưa có lời nhắn nào.", deadline: "Không có" };
+    const savedExamPackage = localStorage.getItem('currentExamPackage');
+    if (savedExamPackage) {
+        const pkg = JSON.parse(savedExamPackage);
+        questionsData = pkg.questions;
+        allowReviewSetting = pkg.allowReview;
+        examNoticeSetting = { message: pkg.noticeMessage, deadline: pkg.deadline };
+    } else {
+        questionsData = [
+            {
+                id: 1, 
+                topic: "Ôn tập hệ thống", 
+                question: "Hệ thống đã sẵn sàng. Giáo viên vui lòng tạo đề thi mới bằng AI.", 
+                options: ["Đã hiểu", "Bắt đầu ngay", "Sẵn sàng", "Hoàn tất"], 
+                answer: 0, 
+                explanation: "Hệ thống hoạt động bình thường."
             }
+        ];
+        allowReviewSetting = true;
+        examNoticeSetting = { message: "Chào mừng các em đến với hệ thống bài tập về nhà!", deadline: "Hôm nay" };
+    }
 
-            const noticeBox = document.getElementById('teacher-notice-box');
-            if (examNoticeSetting.message) {
-                document.getElementById('notice-msg-text').textContent = examNoticeSetting.message;
-                document.getElementById('notice-deadline-text').textContent = examNoticeSetting.deadline;
-                noticeBox.classList.remove('hidden');
-            } else {
-                noticeBox.classList.add('hidden');
-            }
+    const noticeBox = document.getElementById('teacher-notice-box');
+    if (examNoticeSetting.message) {
+        document.getElementById('notice-msg-text').textContent = examNoticeSetting.message;
+        document.getElementById('notice-deadline-text').textContent = examNoticeSetting.deadline;
+        noticeBox.classList.remove('hidden');
+    } else {
+        noticeBox.classList.add('hidden');
+    }
 
-            userAnswers = new Array(questionsData.length).fill(null);
-            isSubmitted = false;
-            currentIndex = 0;
-            renderGrid();
-            renderQuestion(0);
-            if (!timerInterval) startTimer();
+    userAnswers = new Array(questionsData.length).fill(null);
+    isSubmitted = false;
+    currentIndex = 0;
+    renderGrid();
+    renderQuestion(0);
+    if (!timerInterval) startTimer();
+
         }
 
         function startTimer() {
